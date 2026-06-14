@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cofre — Gestão financeira para empresas em crescimento</title>
+<style>
+  :root {
+    --navy: #0e1a2b;
+    --navy-deep: #070e18;
+    --panel: #14233a;
+    --line: #243a57;
+    --paper: #f7f5f0;
+    --ink: #16212f;
+    --ink-soft: #5c6b7e;
+    --gold: #d4af6a;
+    --gold-soft: #3a3322;
+    --serif: 'Georgia', 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: #e7e9ed;
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Header */
+  header {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+  }
+
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    font-size: 14px;
+    color: #aab4c4;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links a:hover { color: #fff; }
+
+  .nav-cta { display: flex; gap: 14px; align-items: center; }
+
+  .btn {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 22px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-block;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-ghost {
+    color: #e7e9ed;
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+  .btn-primary:hover { background: #e3c486; }
+
+  .btn-lg { padding: 14px 30px; font-size: 15px; }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: #aab4c4;
+    max-width: 440px;
+    margin-bottom: 36px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero-note {
+    font-size: 13px;
+    color: #6f7d92;
+  }
+
+  /* Balance card */
+  .balance-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .balance-card::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: -14px;
+    bottom: -14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    z-index: -1;
+  }
+
+  .balance-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #6f7d92;
+    margin-bottom: 12px;
+  }
+
+  .balance-amount {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+
+  .balance-amount span {
+    font-size: 22px;
+    color: #6f7d92;
+    font-weight: 400;
+  }
+
+  .balance-rows {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+
+  .balance-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .balance-row:last-child { border-bottom: none; }
+
+  .balance-row-label { color: #aab4c4; }
+
+  .balance-row-value { font-weight: 600; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .tag-positive { background: rgba(212,175,106,0.15); color: var(--gold); }
+  .tag-pending { background: rgba(170,180,196,0.1); color: #aab4c4; }
+
+  /* Trust strip */
+  .trust {
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .trust-label {
+    text-align: center;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #6f7d92;
+    margin-bottom: 28px;
+  }
+
+  .trust-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    font-family: var(--serif);
+    font-size: 19px;
+    color: #6f7d92;
+  }
+
+  /* Features - light section */
+  .features {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 100px 0;
+  }
+
+  .section-head {
+    max-width: 600px;
+    margin-bottom: 64px;
+  }
+
+  .section-head .eyebrow { color: #b8924f; }
+
+  .section-head h2 {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .section-head p {
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .feature-card {
+    border-top: 2px solid var(--gold);
+    padding-top: 24px;
+  }
+
+  .feature-number {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: #b8924f;
+    margin-bottom: 16px;
+    letter-spacing: 0.08em;
+  }
+
+  .feature-card h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .feature-card p {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  /* Stats */
+  .stats {
+    padding: 90px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: #aab4c4;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Pricing */
+  .pricing {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 100px 0;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .price-card {
+    background: #fff;
+    border: 1px solid #e3ddd0;
+    border-radius: 8px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .price-card.featured {
+    border: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .price-card.featured::before {
+    content: 'Recomendado';
+    position: absolute;
+    top: -12px;
+    left: 32px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+  }
+
+  .price-tier {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .price-amount {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .price-amount span {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+  }
+
+  .price-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+
+  .price-features {
+    list-style: none;
+    font-size: 14px;
+    margin-bottom: 32px;
+    flex-grow: 1;
+  }
+
+  .price-features li {
+    padding: 9px 0;
+    border-top: 1px solid #e3ddd0;
+    display: flex;
+    gap: 10px;
+    color: var(--ink-soft);
+  }
+
+  .price-features li:first-child { border-top: none; }
+
+  .price-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .price-card .btn-primary {
+    text-align: center;
+  }
+
+  .price-card .btn-ghost {
+    text-align: center;
+    color: var(--ink);
+    border-color: #e3ddd0;
+  }
+
+  .price-card .btn-ghost:hover { border-color: var(--gold); color: #b8924f; }
+
+  /* CTA */
+  .cta-section {
+    padding: 110px 0;
+    text-align: center;
+  }
+
+  .cta-section .eyebrow {
+    display: block;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-section p {
+    color: #aab4c4;
+    font-size: 17px;
+    margin-bottom: 32px;
+  }
+
+  .cta-section .hero-actions { justify-content: center; }
+
+  footer {
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #6f7d92;
+  }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 70px 0 60px; gap: 48px; }
+    h1 { font-size: 36px; }
+    .feature-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .trust-row { justify-content: center; text-align: center; }
+    .cta-section h2 { font-size: 30px; }
+    .balance-card::before { display: none; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-mark"></span> Cofre</div>
+    <nav class="nav-links">
+      <a href="#produto">Produto</a>
+      <a href="#numeros">Resultados</a>
+      <a href="#planos">Planos</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Entrar</a>
+      <a href="#" class="btn btn-primary">Agendar demonstração</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <div>
+      <div class="eyebrow">Gestão financeira corporativa</div>
+      <h1>O controle financeiro que sua empresa <em>merece</em> ter</h1>
+      <p class="hero-sub">Cofre centraliza contas, pagamentos e relatórios da sua empresa em um só lugar — com a segurança que decisões financeiras exigem.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary btn-lg">Agendar demonstração</a>
+        <a href="#" class="btn btn-ghost btn-lg">Falar com especialista</a>
+      </div>
+      <div class="hero-note">Usado por empresas de médio e grande porte</div>
+    </div>
+
+    <div class="balance-card">
+      <div class="balance-label">Saldo consolidado</div>
+      <div class="balance-amount">R$ 1.284.760<span>,00</span></div>
+      <div class="balance-rows">
+        <div class="balance-row">
+          <span class="balance-row-label">Contas a receber (30 dias)</span>
+          <span class="balance-row-value">R$ 342.100,00</span>
+        </div>
+        <div class="balance-row">
+          <span class="balance-row-label">Contas a pagar (30 dias)</span>
+          <span class="balance-row-value">R$ 198.450,00</span>
+        </div>
+        <div class="balance-row">
+          <span class="balance-row-label">Status de conciliação</span>
+          <span class="tag tag-positive">100% conciliado</span>
+        </div>
+        <div class="balance-row">
+          <span class="balance-row-label">Pagamentos pendentes de aprovação</span>
+          <span class="tag tag-pending">3 itens</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="container">
+      <div class="trust-label">Em uso nos departamentos financeiros de</div>
+      <div class="trust-row">
+        <span>Cedro & Associados</span>
+        <span>Grupo Marambaia</span>
+        <span>Construtora Alvorada</span>
+        <span>Litoral Logística</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="produto">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">O que o Cofre faz</div>
+        <h2>Decisões financeiras com dados confiáveis</h2>
+        <p>Substitua planilhas espalhadas por um sistema único que sua equipe financeira confia.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-number">Conciliação</div>
+          <h3>Tudo conferido automaticamente</h3>
+          <p>O Cofre cruza extratos bancários com lançamentos internos e aponta divergências antes que se tornem problemas.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-number">Aprovações</div>
+          <h3>Fluxos de aprovação claros</h3>
+          <p>Defina quem aprova cada tipo de pagamento e mantenha um histórico completo de cada decisão.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-number">Relatórios</div>
+          <h3>Visão executiva em segundos</h3>
+          <p>Gere relatórios de fluxo de caixa, DRE e projeções sem depender do time de TI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats container" id="numeros">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-value">12h</div>
+        <div class="stat-label">economizadas por semana</div>
+      </div>
+      <div>
+        <div class="stat-value">99,8%</div>
+        <div class="stat-label">precisão na conciliação</div>
+      </div>
+      <div>
+        <div class="stat-value">+200</div>
+        <div class="stat-label">empresas atendidas</div>
+      </div>
+      <div>
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">monitoramento de transações</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="planos">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Planos</div>
+        <h2>Um plano para cada porte de empresa</h2>
+        <p>Implantação assistida incluída em todos os planos.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Essencial</div>
+          <div class="price-amount">R$ 690<span>/mês</span></div>
+          <div class="price-desc">Para empresas com até 20 funcionários.</div>
+          <ul class="price-features">
+            <li>Conciliação automática</li>
+            <li>Até 3 contas bancárias</li>
+            <li>Relatórios básicos</li>
+          </ul>
+          <a href="#" class="btn btn-ghost">Agendar demonstração</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-tier">Corporativo</div>
+          <div class="price-amount">R$ 1.890<span>/mês</span></div>
+          <div class="price-desc">Para empresas em expansão com múltiplas filiais.</div>
+          <ul class="price-features">
+            <li>Contas bancárias ilimitadas</li>
+            <li>Fluxos de aprovação personalizados</li>
+            <li>Relatórios avançados e exportação</li>
+            <li>Gerente de conta dedicado</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Agendar demonstração</a>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Enterprise</div>
+          <div class="price-amount">Sob consulta</div>
+          <div class="price-desc">Para grupos econômicos e operações complexas.</div>
+          <ul class="price-features">
+            <li>Integrações personalizadas</li>
+            <li>SLA dedicado</li>
+            <li>Auditoria e compliance avançados</li>
+          </ul>
+          <a href="#" class="btn btn-ghost">Falar com vendas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section container">
+    <div class="eyebrow">Próximo passo</div>
+    <h2>Veja como o Cofre se encaixa na rotina financeira da sua empresa</h2>
+    <p>Uma demonstração de 30 minutos, sem compromisso.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary btn-lg">Agendar demonstração</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <span>© 2026 Cofre</span>
+  <span>Gestão financeira para empresas que pensam no longo prazo</span>
+</footer>
+
+</body>
+</html>
